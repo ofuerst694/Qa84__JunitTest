@@ -14,6 +14,10 @@ public class MethodsJunitTest {
             return false;
         }
         s = s.replace(" ","");
+        s = s.replace("!","");
+        s = s.replace("?","");
+        if(s.length() == 1)
+            return false;
         StringBuilder sb = new StringBuilder(s);
         sb.reverse();
         String rev = sb.toString();
@@ -30,9 +34,11 @@ public class MethodsJunitTest {
         assertTrue(res);
         res = MethodsJunitTest.isPalindrome("545");// von technische aufgabe abhängt
         assertTrue(res);
-        res = MethodsJunitTest.isPalindrome("Name now one man");
+        res = MethodsJunitTest.isPalindrome("Name now one man!");
         assertTrue(res);
         res = MethodsJunitTest.isPalindrome("\"Name now one man\"");
+        assertTrue(res);
+        res = MethodsJunitTest.isPalindrome("#$#");
         assertTrue(res);
 
         //negative tests-> false
@@ -50,13 +56,41 @@ public class MethodsJunitTest {
         assertFalse(res);
 
 
+
    }
    @Test
    public void testInsertFrom(){
-        fail("Not yet implemented");
+        String res = MethodsJunitTest.insertFrom("Hello", 5, " world");
+        assertEquals("Hello World",res);
+
+       res = MethodsJunitTest.insertFrom("Hello", 0, " world");
+       assertEquals("Hello World",res);
+
     }
 
 }
+
+
+/*
+TDD Test Driven Devolopment
+HOME WORK
+1. class MethodsForTest
+  public static int parseAndSum(Stringb s1, String s2){
+  return 0;
+  }
+
+  s1 -> "12"              s2 -> "3"
+  Integer.parseInt(s1);  chisla delajt iz string
+  Integer.arseInt(s2);
+  12+3  =15
+  return 15
+
+  in case any error if s1 or s2  null or "" or "" or "abc" -> return 0
+
+  Create tests!
+ */
+
+
 //       fail("Not yet implemented");
 //        assertTrue(isPalindrome("level"));
 //        assertFalse(isPalindrome("Hello"));
